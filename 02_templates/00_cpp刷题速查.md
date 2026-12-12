@@ -66,6 +66,6 @@ while (pos < s.size() && '0' <= s[pos] && s[pos] <= '9') {
 }
 
 string part = s.substr(start, pos - start);  // 第二个参数是长度
-ans += s[pos];                              // 拼一个字符
+if (pos < s.size()) ans += s[pos];          // 还有字符且需要时再拼
 ans += part;                                // 拼一整段
 ```

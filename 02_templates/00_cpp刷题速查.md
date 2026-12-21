@@ -52,6 +52,19 @@ int r = upper_bound(a + 1, a + n + 1, x) - a;  // 第一个 > x
 
 查不到时，下标是 `n + 1`，不要直接访问。`unique` 去重见 [离散化](01_离散化.md)。
 
+### 排编号，按对应值比较
+
+`cmp(a,b)` 返回 `true` 表示 `a` 排在 `b` 前面。元素可以只是编号，比较时再去查对应的值：
+
+```cpp
+// id 存编号，words[id] 存对应的单词
+bool cmp(int a, int b) {
+    return words[a] > words[b];
+}
+```
+
+调用 `sort(id.begin(), id.end(), cmp)`。只改变 `id` 的顺序，不改 `words`；这里降序排，`id.back()` 对应最小单词。相等时比较必须返回 `false`，不要写 `>=`。
+
 ## 数字字符和字符串
 
 ```cpp
@@ -59,7 +72,7 @@ int digit = '7' - '0';              // 字符 '7' → 整数 7
 char ch = char('0' + digit);        // 整数 7 → 字符 '7'（只限 0..9）
 string number = to_string(12);      // 多位整数 12 → 字符串 "12"
 
-int k = 0;                         // 像 P1928 那样，从 pos 连续读数字
+int k = 0;                         // 从 pos 连续读数字
 while (pos < s.size() && '0' <= s[pos] && s[pos] <= '9') {
     k = k * 10 + (s[pos] - '0');
     ++pos;
@@ -68,4 +81,17 @@ while (pos < s.size() && '0' <= s[pos] && s[pos] <= '9') {
 string part = s.substr(start, pos - start);  // 第二个参数是长度
 if (pos < s.size()) ans += s[pos];          // 还有字符且需要时再拼
 ans += part;                                // 拼一整段
+```
+
+## 字符映射（Trie 等）
+
+小写 `c - 'a'`、大写 `c - 'A'`、数字 `c - '0'` 分别从 0 编号；混合字符时加偏移，避免编号重复或出现负下标。
+
+```cpp
+// 仅用于大小写英文字母和数字，共 62 种字符
+int get_id(char c) {
+    if ('a' <= c && c <= 'z') return c - 'a';       // 0..25
+    if ('A' <= c && c <= 'Z') return c - 'A' + 26;  // 26..51
+    return c - '0' + 52;                          // 52..61
+}
 ```
